@@ -115,119 +115,129 @@ export function SiteFooter({ className }: SiteFooterProps) {
 
   return (
     <footer className={clsx('site-footer', className)}>
-      <div className="footer-row">
-        <div className="footer-brand">
-          <Logo size={32} />
-          <p>
-            Stay ahead of incidents with unified uptime, cron, and alerting built for modern ops teams. Configure
-            monitors in minutes and keep stakeholders informed every step of the way.
-          </p>
-          <div className="footer-actions">
-            <Link to="/register" className="footer-button primary">
-              Start for free
-            </Link>
-            <a className="footer-button" href="mailto:sudarshansinha21@gmail.com">
-              Talk to support
-            </a>
-          </div>
-          <ul className="footer-highlights">
-            {highlights.map((item) => (
-              <li key={item.label}>
-                <span className="footer-highlight-label">{item.label}</span>
-                <span className="footer-highlight-value">{item.value}</span>
-                <span className="footer-highlight-detail">{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <nav className="footer-groups" aria-label="Footer navigation">
-          {linkGroups.map((group) => (
-            <div key={group.heading} className="footer-group">
-              <span className="footer-heading">{group.heading}</span>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    {isExternalLink(link) ? (
-                      <a href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    ) : (
-                      <Link to={link.to}>{link.label}</Link>
-                    )}
-                    {link.description ? <span className="footer-link-detail">{link.description}</span> : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-
-        <div className="footer-contact">
-          <span className="footer-heading">Stay in touch</span>
-          <p>
-            Need a custom quote or want to migrate a large set of monitors? Drop us a note and our team will respond
-            within one business day.
-          </p>
-          <a className="footer-contact-link" href="mailto:sudarshansinha21@gmail.com">
-            sudarshansinha21@gmail.com
-          </a>
-          <a className="footer-contact-link" href="mailto:sudarshansinha21@gmail.com">
-            Security outreach — sudarshansinha21@gmail.com
-          </a>
-          <form className="footer-newsletter" onSubmit={handleNewsletterSubmit}>
-            <label htmlFor="footer-news-email">Join the monthly release notes</label>
-            <div className="footer-input">
-              <input
-                id="footer-news-email"
-                type="email"
-                placeholder="you@company.com"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  if (status !== 'idle') {
-                    setStatus('idle');
-                    setFeedback('');
-                  }
-                }}
-                aria-describedby="footer-news-feedback"
-                required
-              />
-              <button type="submit" className="footer-submit">
-                Subscribe
-              </button>
-            </div>
-            <p
-              id="footer-news-feedback"
-              className={clsx('footer-feedback', {
-                'is-error': status === 'error',
-                'is-success': status === 'success'
-              })}
-              aria-live="polite"
-            >
-              {feedback || 'We send a curated update once a month—no spam.'}
+      <div className="footer-inner">
+        <div className="footer-top">
+          <section className="footer-card footer-brand">
+            <div className="footer-badge">Monitron • Control Center</div>
+            <Logo size={34} />
+            <p className="footer-lead">
+              Stay ahead of incidents with unified uptime, cron, and alerting built for modern ops teams. Configure
+              monitors in minutes and keep stakeholders informed every step of the way.
             </p>
-          </form>
-          <div className="footer-social" aria-label="Social links">
-            {socialLinks.map((social) => (
-              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
-                {social.label}
+            <div className="footer-actions">
+              <Link to="/register" className="footer-button primary">
+                Start for free
+              </Link>
+              <a className="footer-button ghost" href="mailto:sudarshansinha21@gmail.com">
+                Talk to support
               </a>
-            ))}
-          </div>
-        </div>
-      </div>
+            </div>
+            <ul className="footer-highlights">
+              {highlights.map((item) => (
+                <li key={item.label}>
+                  <span className="footer-highlight-label">{item.label}</span>
+                  <span className="footer-highlight-value">{item.value}</span>
+                  <span className="footer-highlight-detail">{item.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-      <div className="footer-meta">
-        <span>© {year} Monitron Labs. All rights reserved.</span>
-        <div className="footer-meta-links">
-          <a href="https://terms.monitron.dev" target="_blank" rel="noreferrer">
-            Terms
-          </a>
-          <a href="https://security.monitron.dev" target="_blank" rel="noreferrer">
-            Security
-          </a>
-          <a href="mailto:sudarshansinha21@gmail.com">Legal</a>
+          <section className="footer-card footer-links" aria-label="Footer navigation">
+            <div className="footer-groups">
+              {linkGroups.map((group) => (
+                <div key={group.heading} className="footer-group">
+                  <span className="footer-heading">{group.heading}</span>
+                  <ul>
+                    {group.links.map((link) => (
+                      <li key={link.label}>
+                        {isExternalLink(link) ? (
+                          <a href={link.href} target="_blank" rel="noopener noreferrer">
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link to={link.to}>{link.label}</Link>
+                        )}
+                        {link.description ? <span className="footer-link-detail">{link.description}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="footer-card footer-contact">
+            <span className="footer-heading">Stay in touch</span>
+            <p className="footer-lead">
+              Need a custom quote or want to migrate a large set of monitors? Drop us a note and our team will respond
+              within one business day.
+            </p>
+            <div className="footer-contact-links">
+              <a className="footer-contact-link" href="mailto:sudarshansinha21@gmail.com">
+                sudarshansinha21@gmail.com
+              </a>
+              <a className="footer-contact-link" href="mailto:sudarshansinha21@gmail.com">
+                Security outreach — sudarshansinha21@gmail.com
+              </a>
+            </div>
+            <form className="footer-newsletter" onSubmit={handleNewsletterSubmit}>
+              <label htmlFor="footer-news-email">Join the monthly release notes</label>
+              <div className="footer-input">
+                <input
+                  id="footer-news-email"
+                  type="email"
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    if (status !== 'idle') {
+                      setStatus('idle');
+                      setFeedback('');
+                    }
+                  }}
+                  aria-describedby="footer-news-feedback"
+                  required
+                />
+                <button type="submit" className="footer-submit">
+                  Subscribe
+                </button>
+              </div>
+              <p
+                id="footer-news-feedback"
+                className={clsx('footer-feedback', {
+                  'is-error': status === 'error',
+                  'is-success': status === 'success'
+                })}
+                aria-live="polite"
+              >
+                {feedback || 'We send a curated update once a month—no spam.'}
+              </p>
+            </form>
+            <div className="footer-social" aria-label="Social links">
+              {socialLinks.map((social) => (
+                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="footer-meta">
+          <div className="footer-meta-brand">
+            <Logo size={24} tagline={false} />
+            <span>© {year} Monitron Labs. All rights reserved.</span>
+          </div>
+          <div className="footer-meta-links">
+            <a href="https://terms.monitron.dev" target="_blank" rel="noreferrer">
+              Terms
+            </a>
+            <a href="https://security.monitron.dev" target="_blank" rel="noreferrer">
+              Security
+            </a>
+            <a href="mailto:sudarshansinha21@gmail.com">Legal</a>
+          </div>
         </div>
       </div>
     </footer>
