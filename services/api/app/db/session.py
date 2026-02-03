@@ -1,6 +1,7 @@
 from collections.abc import Generator
+from pathlib import Path
+import subprocess
 
-from sqlalchemy import text
 from sqlmodel import Session, SQLModel, create_engine
 
 from app.core.config import settings
@@ -14,6 +15,20 @@ def get_session() -> Generator[Session, None, None]:
 
 
 def init_db() -> None:
-    SQLModel.metadata.create_all(bind=engine)
-    with engine.begin() as connection:
-        connection.execute(text("ALTER TABLE IF EXISTS monitors ADD COLUMN IF NOT EXISTS owner_id INTEGER"))
+    """Run database migrations to align schema with models."""
+    project_root = Path(__file__).resolve().parents[2]  # /app
+    alembic_ini = project_root / "alembic.ini"
+
+    if not alembic_ini.exists():
+        # Fallback for development if migrations are unavailable.
+        SQLModel.metadata.create_all(bind=engine)
+        return
+
+    try:
+        subprocess.run(
+            ["alembic", "-c", str(alembic_ini), "upgrade", "head"],
+            check=True,
+            cwd=project_root,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError("Alembic migration failed") from exc

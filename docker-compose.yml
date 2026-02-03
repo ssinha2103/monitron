@@ -19,12 +19,12 @@ services:
     build:
       context: ./services/api
     environment:
-      DATABASE_URL: postgresql+psycopg2://monitron:monitron@db:5432/monitron
-      REDIS_URL: redis://redis:6379/0
-      JWT_SECRET_KEY: super-secret-jwt-key
-      JWT_REFRESH_SECRET_KEY: super-secret-refresh-key
-      INITIAL_ADMIN_EMAIL: s.sinha2103@gmail.com
-      INITIAL_ADMIN_PASSWORD: sinhasudarshan@upi
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_REFRESH_SECRET_KEY: ${JWT_REFRESH_SECRET_KEY}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD}
     depends_on:
       db:
         condition: service_healthy
